@@ -299,7 +299,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Video Surveillance */}
             <motion.div
               className="relative rounded-xl overflow-hidden"
@@ -307,11 +307,11 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <img src={VIDEO_BG} alt="Видеонаблюдение" className="w-full h-80 object-cover" />
+              <img src={VIDEO_BG} alt="Видеонаблюдение" className="w-full h-64 sm:h-80 object-cover object-center" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-serif text-2xl font-bold mb-2">Dahua & Hikvision</h3>
-                <p className="text-muted-foreground mb-4">Интеллектуальное видеонаблюдение с AI-аналитикой</p>
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold mb-2">Dahua & Hikvision</h3>
+                <p className="text-muted-foreground mb-3 sm:mb-4 text-sm sm:text-base">Интеллектуальное видеонаблюдение с AI-аналитикой</p>
                 <div className="flex flex-wrap gap-2">
                   {["4K Ultra HD", "ColorVu", "AcuSense", "Smart Search"].map((tag) => (
                     <span key={tag} className="px-3 py-1 text-xs rounded-full bg-accent/20 gold-text border border-accent/30">
@@ -329,11 +329,11 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <img src={B2B_BG} alt="Охранные системы" className="w-full h-80 object-cover" />
+              <img src={B2B_BG} alt="Охранные системы" className="w-full h-64 sm:h-80 object-cover object-center" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-serif text-2xl font-bold mb-2">Барьер, Болид, ВЭРС</h3>
-                <p className="text-muted-foreground mb-4">Надежные системы охранно-пожарной сигнализации</p>
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold mb-2">Барьер, Болид, ВЭРС</h3>
+                <p className="text-muted-foreground mb-3 sm:mb-4 text-sm sm:text-base">Надежные системы охранно-пожарной сигнализации</p>
                 <div className="flex flex-wrap gap-2">
                   {["ИСО Орион", "Барьер-К4", "ВЭРС-HYBRID", "Адресные системы"].map((tag) => (
                     <span key={tag} className="px-3 py-1 text-xs rounded-full bg-accent/20 gold-text border border-accent/30">
@@ -350,7 +350,7 @@ export default function Home() {
       {/* B2B & B2C Section */}
       <section className="py-20 bg-card">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* B2B */}
             <motion.div
               className="relative rounded-xl overflow-hidden group"
@@ -358,28 +358,28 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <img src={B2B_BG} alt="Для бизнеса" className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src={B2B_BG} alt="Для бизнеса" className="w-full h-72 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <Building2 className="w-8 h-8 gold-text" />
-                  <h3 className="font-serif text-2xl font-bold">Для бизнеса</h3>
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <Building2 className="w-6 h-6 sm:w-8 sm:h-8 gold-text" />
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold">Для бизнеса</h3>
                 </div>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                <ul className="space-y-1 sm:space-y-2 mb-4 sm:mb-6">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Охрана складов и офисов</span>
                   </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Интеграция СКУД</span>
                   </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Аудит безопасности</span>
                   </li>
                 </ul>
-                <Button className="gold-gradient text-black font-semibold" onClick={() => scrollToSection('contact')}>
+                <Button className="gold-gradient text-black font-semibold text-sm sm:text-base" onClick={() => scrollToSection('contact')}>
                   Заказать консультацию
                 </Button>
               </div>
@@ -393,28 +393,28 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <img src={B2C_BG} alt="Для дома" className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src={B2C_BG} alt="Для дома" className="w-full h-72 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <HomeIcon className="w-8 h-8 gold-text" />
-                  <h3 className="font-serif text-2xl font-bold">Для дома</h3>
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <HomeIcon className="w-6 h-6 sm:w-8 sm:h-8 gold-text" />
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold">Для дома</h3>
                 </div>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                <ul className="space-y-1 sm:space-y-2 mb-4 sm:mb-6">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Охрана квартир и коттеджей</span>
                   </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Датчики протечки и дыма</span>
                   </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 gold-text" />
+                  <li className="flex items-center gap-2 text-xs sm:text-sm">
+                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 gold-text flex-shrink-0" />
                     <span>Мобильное управление</span>
                   </li>
                 </ul>
-                <Button className="gold-gradient text-black font-semibold" onClick={() => scrollToSection('contact')}>
+                <Button className="gold-gradient text-black font-semibold text-sm sm:text-base" onClick={() => scrollToSection('contact')}>
                   Рассчитать стоимость
                 </Button>
               </div>
