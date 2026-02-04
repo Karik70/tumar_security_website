@@ -34,8 +34,8 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <img src={LOGO_URL} alt="Тумар Жарык" className="h-12 w-auto" />
-            <span className="font-serif text-lg font-semibold hidden sm:block gold-text">Тумар Жарык</span>
+            <img src={LOGO_URL} alt="Тұмар Жарық" className="h-10 sm:h-12 w-auto" />
+            <span className="font-serif text-lg font-semibold hidden sm:block gold-text">Тұмар Жарық</span>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <button onClick={() => scrollToSection('about')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">О нас</button>
@@ -54,7 +54,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-16">
+      <section className="relative min-h-screen flex items-center justify-center pt-20 sm:pt-16 px-4">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${HERO_BG})` }}
@@ -70,18 +70,16 @@ export default function Home() {
         >
           <motion.img 
             src={LOGO_URL} 
-            alt="Тумар Жарык Астана" 
-            className="w-40 h-40 mx-auto mb-8 drop-shadow-2xl"
+            alt="Тұмар Жарық" 
+            className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6 sm:mb-8 drop-shadow-2xl"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           />
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance">
-            <span className="gold-text">Тумар Жарык</span>
-            <br />
-            <span className="text-foreground">Астана</span>
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 text-balance">
+            <span className="gold-text">Тұмар Жарық</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto px-4">
             Интеллектуальные системы безопасности нового поколения
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -117,7 +115,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-background to-card" />
         <div className="container relative z-10">
           <motion.div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8"
             variants={staggerContainer}
             initial="initial"
             whileInView="animate"
@@ -131,11 +129,11 @@ export default function Home() {
             ].map((stat, index) => (
               <motion.div 
                 key={index}
-                className="text-center p-6 rounded-lg bg-card/50 border border-border hover:border-accent/50 transition-colors"
+                className="text-center p-4 sm:p-6 rounded-lg bg-card/50 border border-border hover:border-accent/50 transition-colors"
                 variants={fadeInUp}
               >
-                <stat.icon className="w-10 h-10 mx-auto mb-4 gold-text" />
-                <div className="font-serif text-4xl md:text-5xl font-bold gold-text mb-2">{stat.number}</div>
+                <stat.icon className="w-8 h-8 sm:w-10 sm:h-10 mx-auto mb-3 sm:mb-4 gold-text" />
+                <div className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold gold-text mb-2">{stat.number}</div>
                 <div className="text-muted-foreground">{stat.label}</div>
               </motion.div>
             ))}
@@ -162,7 +160,7 @@ export default function Home() {
                 <span className="gold-text">15 лет</span> на страже вашей безопасности
               </h2>
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                ТОО «Тумар Жарык Астана» — это команда профессионалов с многолетним опытом в сфере охранных услуг и слаботочных систем. Мы обеспечиваем комплексную защиту объектов любой сложности по всей территории Астаны.
+                ТОО "Тұмар Жарық" — это команда профессионалов с многолетним опытом в сфере охранных услуг и слаботочных систем. Мы обеспечиваем комплексную защиту объектов любой сложности по всей территории Астаны.
               </p>
               <ul className="space-y-4">
                 {[
@@ -530,6 +528,15 @@ export default function Home() {
                     />
                   </div>
                   <div>
+                    <label className="block text-sm text-muted-foreground mb-2">Email</label>
+                    <input 
+                      type="email" 
+                      className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors"
+                      placeholder="example@mail.ru"
+                      required
+                    />
+                  </div>
+                  <div>
                     <label className="block text-sm text-muted-foreground mb-2">Тип объекта</label>
                     <select className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors">
                       <option value="">Выберите тип</option>
@@ -564,10 +571,10 @@ export default function Home() {
         <div className="container">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <img src={LOGO_URL} alt="Тумар Жарык" className="h-10 w-auto" />
+              <img src={LOGO_URL} alt="Тұмар Жарық" className="h-10 w-auto" />
               <div>
-                <div className="font-serif font-semibold gold-text">Тумар Жарык Астана</div>
-                <div className="text-xs text-muted-foreground">ТОО «Тумар Жарык Астана»</div>
+                <div className="font-serif font-semibold gold-text">Тұмар Жарық</div>
+                <div className="text-xs text-muted-foreground">ТОО "Тұмар Жарық"</div>
               </div>
             </div>
             <div className="text-sm text-muted-foreground text-center">
