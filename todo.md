@@ -21,3 +21,6 @@
 - [x] SEO meta tags optimization
 - [x] Test contact form submission flow
 - [x] Add Schema.org structured data for better SEO
+- [x] Add sitemap.xml for search engines
+- [x] Add robots.txt with AI bot permissions
+- [x] Add llms.txt for AI crawlers (Perplexity, ChatGPT, etc.)

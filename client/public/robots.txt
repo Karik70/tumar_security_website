@@ -1,0 +1,55 @@
+# Robots.txt for ТОО «Тұмар Жарық»
+# https://tumar-security.manus.space
+
+# Allow all search engine crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Google
+User-agent: Googlebot
+Allow: /
+
+# Yandex
+User-agent: YandexBot
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Allow: /
+
+# AI Crawlers - Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# AI Crawlers - ChatGPT/OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# AI Crawlers - Anthropic Claude
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# AI Crawlers - Google AI
+User-agent: Google-Extended
+Allow: /
+
+# AI Crawlers - Common Crawl (used by many AI systems)
+User-agent: CCBot
+Allow: /
+
+# AI Crawlers - Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Sitemap location
+Sitemap: /sitemap.xml
+
+# LLMs.txt for AI systems
+# See: /llms.txt
