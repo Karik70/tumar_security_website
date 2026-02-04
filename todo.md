@@ -1,0 +1,22 @@
+# Project TODO - ТОО "Тұмар Жарық" Website
+
+- [x] Basic landing page layout with Shield & Steel design
+- [x] Hero section with logo and CTA
+- [x] Stats section (15+ years, 500+ clients, 24/7 monitoring)
+- [x] About section with company info
+- [x] Services section with 6 service cards
+- [x] Equipment section (Dahua, Hikvision, Барьер, Болид, ВЭРС)
+- [x] B2B and B2C sections
+- [x] Contact section with form
+- [x] Footer with company info
+- [x] Mobile responsiveness improvements
+- [x] Update company name to ТОО "Тұмар Жарық"
+- [x] Add email field to contact form
+- [x] Mobile burger menu
+- [x] WhatsApp floating button
+- [x] Update email to tumar.g.s@gmail.com
+- [x] Backend API for contact form submissions
+- [x] Database table for storing contact requests
+- [x] Owner notification on new submissions
+- [x] SEO meta tags optimization
+- [x] Test contact form submission flow

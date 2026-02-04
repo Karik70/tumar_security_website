@@ -1,6 +1,10 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Shield, Phone, Mail, MapPin, CheckCircle, Camera, Bell, Users, Clock, Award, Cpu, Eye, Home as HomeIcon, Building2, ChevronDown } from "lucide-react";
-import { motion } from "framer-motion";
+import { Shield, Phone, Mail, MapPin, CheckCircle, Camera, Bell, Users, Clock, Award, Cpu, Eye, Home as HomeIcon, Building2, ChevronDown, Menu, X, MessageCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663173649421/oTbSXElmrMjNbZZy.jpg";
 const HERO_BG = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663173649421/wUjWJXZDxuAcUxsh.webp";
@@ -8,6 +12,9 @@ const ABOUT_BG = "https://files.manuscdn.com/user_upload_by_module/session_file/
 const VIDEO_BG = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663173649421/KJdxWxLgKJHjUDxK.webp";
 const B2B_BG = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663173649421/SXGPzIUJhKQEpuFc.webp";
 const B2C_BG = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663173649421/bcDKddShcgFnPYMp.webp";
+
+const WHATSAPP_NUMBER = "77013679805";
+const COMPANY_EMAIL = "tumar.g.s@gmail.com";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -24,12 +31,51 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    objectType: "",
+    comment: ""
+  });
+
+  const submitMutation = trpc.contact.submit.useMutation({
+    onSuccess: () => {
+      toast.success("Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.");
+      setFormData({ name: "", phone: "", email: "", objectType: "", comment: "" });
+    },
+    onError: (error) => {
+      toast.error("Ошибка при отправке заявки. Попробуйте позже.");
+      console.error(error);
+    }
+  });
+
   const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitMutation.mutate(formData);
+  };
+
+  const openWhatsApp = () => {
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Здравствуйте! Интересуюсь услугами охраны.`, '_blank');
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* WhatsApp Floating Button */}
+      <button
+        onClick={openWhatsApp}
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-lg transition-all hover:scale-110"
+        aria-label="WhatsApp"
+      >
+        <MessageCircle className="w-7 h-7 text-white" />
+      </button>
+
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="container flex items-center justify-between h-16">
@@ -37,20 +83,60 @@ export default function Home() {
             <img src={LOGO_URL} alt="Тұмар Жарық" className="h-10 sm:h-12 w-auto" />
             <span className="font-serif text-lg font-semibold hidden sm:block gold-text">Тұмар Жарық</span>
           </div>
+          
+          {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-6">
             <button onClick={() => scrollToSection('about')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">О нас</button>
             <button onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Услуги</button>
             <button onClick={() => scrollToSection('equipment')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Оборудование</button>
             <button onClick={() => scrollToSection('contact')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Контакты</button>
           </div>
-          <Button 
-            onClick={() => scrollToSection('contact')}
-            className="gold-gradient text-black font-semibold hover:opacity-90 transition-opacity"
-          >
-            <Phone className="w-4 h-4 mr-2" />
-            Связаться
-          </Button>
+
+          <div className="flex items-center gap-3">
+            <Button 
+              onClick={() => scrollToSection('contact')}
+              className="gold-gradient text-black font-semibold hover:opacity-90 transition-opacity hidden sm:flex"
+            >
+              <Phone className="w-4 h-4 mr-2" />
+              Связаться
+            </Button>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-foreground"
+              aria-label="Меню"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-background border-b border-border"
+            >
+              <div className="container py-4 flex flex-col gap-4">
+                <button onClick={() => scrollToSection('about')} className="text-left py-2 text-foreground hover:text-accent transition-colors">О нас</button>
+                <button onClick={() => scrollToSection('services')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Услуги</button>
+                <button onClick={() => scrollToSection('equipment')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Оборудование</button>
+                <button onClick={() => scrollToSection('contact')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Контакты</button>
+                <Button 
+                  onClick={() => scrollToSection('contact')}
+                  className="gold-gradient text-black font-semibold hover:opacity-90 transition-opacity w-full"
+                >
+                  <Phone className="w-4 h-4 mr-2" />
+                  Связаться
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section */}
@@ -478,13 +564,13 @@ export default function Home() {
                   </div>
                 </a>
                 
-                <a href="mailto:tumar.astana@mail.ru" className="flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-accent/50 transition-colors group">
+                <a href={`mailto:${COMPANY_EMAIL}`} className="flex items-center gap-4 p-4 rounded-lg bg-background border border-border hover:border-accent/50 transition-colors group">
                   <div className="w-12 h-12 rounded-lg gold-gradient flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Mail className="w-6 h-6 text-black" />
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">Email</div>
-                    <div className="text-lg font-semibold">tumar.astana@mail.ru</div>
+                    <div className="text-lg font-semibold">{COMPANY_EMAIL}</div>
                   </div>
                 </a>
                 
@@ -497,6 +583,20 @@ export default function Home() {
                     <div className="text-lg font-semibold">г. Астана, ул. С. Мендешева, 25</div>
                   </div>
                 </div>
+
+                {/* WhatsApp Button */}
+                <button 
+                  onClick={openWhatsApp}
+                  className="flex items-center gap-4 p-4 rounded-lg bg-green-500/10 border border-green-500/30 hover:border-green-500/50 transition-colors group w-full"
+                >
+                  <div className="w-12 h-12 rounded-lg bg-green-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <MessageCircle className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-left">
+                    <div className="text-sm text-muted-foreground">WhatsApp</div>
+                    <div className="text-lg font-semibold text-green-500">Написать в WhatsApp</div>
+                  </div>
+                </button>
               </div>
             </motion.div>
 
@@ -508,13 +608,15 @@ export default function Home() {
             >
               <div className="bg-background rounded-xl p-8 border border-border">
                 <h3 className="font-serif text-xl font-semibold mb-6">Оставить заявку</h3>
-                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.'); }}>
+                <form className="space-y-4" onSubmit={handleSubmit}>
                   <div>
                     <label className="block text-sm text-muted-foreground mb-2">Ваше имя</label>
                     <input 
                       type="text" 
                       className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors"
                       placeholder="Введите имя"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
                     />
                   </div>
@@ -524,6 +626,8 @@ export default function Home() {
                       type="tel" 
                       className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors"
                       placeholder="+7 (___) ___ __ __"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       required
                     />
                   </div>
@@ -533,12 +637,18 @@ export default function Home() {
                       type="email" 
                       className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors"
                       placeholder="example@mail.ru"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
                     />
                   </div>
                   <div>
                     <label className="block text-sm text-muted-foreground mb-2">Тип объекта</label>
-                    <select className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors">
+                    <select 
+                      className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors"
+                      value={formData.objectType}
+                      onChange={(e) => setFormData({ ...formData, objectType: e.target.value })}
+                    >
                       <option value="">Выберите тип</option>
                       <option value="office">Офис</option>
                       <option value="warehouse">Склад</option>
@@ -554,10 +664,16 @@ export default function Home() {
                       className="w-full px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none transition-colors resize-none"
                       rows={3}
                       placeholder="Опишите ваши потребности"
+                      value={formData.comment}
+                      onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
                     />
                   </div>
-                  <Button type="submit" className="w-full gold-gradient text-black font-semibold py-6 text-lg hover:opacity-90 transition-opacity">
-                    Отправить заявку
+                  <Button 
+                    type="submit" 
+                    className="w-full gold-gradient text-black font-semibold py-6 text-lg hover:opacity-90 transition-opacity"
+                    disabled={submitMutation.isPending}
+                  >
+                    {submitMutation.isPending ? "Отправка..." : "Отправить заявку"}
                   </Button>
                 </form>
               </div>
@@ -584,9 +700,12 @@ export default function Home() {
               <a href="tel:+77013679805" className="text-muted-foreground hover:text-foreground transition-colors">
                 <Phone className="w-5 h-5" />
               </a>
-              <a href="mailto:tumar.astana@mail.ru" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href={`mailto:${COMPANY_EMAIL}`} className="text-muted-foreground hover:text-foreground transition-colors">
                 <Mail className="w-5 h-5" />
               </a>
+              <button onClick={openWhatsApp} className="text-green-500 hover:text-green-400 transition-colors">
+                <MessageCircle className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>
