@@ -20,3 +20,4 @@
 - [x] Owner notification on new submissions
 - [x] SEO meta tags optimization
 - [x] Test contact form submission flow
+- [x] Add Schema.org structured data for better SEO
