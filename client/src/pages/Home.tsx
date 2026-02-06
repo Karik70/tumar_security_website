@@ -160,14 +160,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <motion.img 
-            src={LOGO_URL} 
-            alt="Тұмар Жарық" 
-            className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6 sm:mb-8 drop-shadow-2xl"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          />
+          
           <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 text-balance">
             <span className="gold-text">Тұмар Жарық</span>
           </h1>

@@ -28,3 +28,4 @@
 - [x] Add cost calculator for security services (охранная сигнализация, пожарная, видеонаблюдение, тревожная кнопка)
 - [x] Calculator should show breakdown by windows/doors count
 - [x] Add disclaimer about preliminary pricing and engineer visit requirement
+- [x] Fix hero section logo overlay - remove white logo, keep only black emblem
