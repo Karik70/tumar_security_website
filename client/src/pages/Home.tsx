@@ -1,5 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import LicensesSection from "@/components/LicensesSection";
+import CalculatorSection from "@/components/CalculatorSection";
 import { Shield, Phone, Mail, MapPin, CheckCircle, Camera, Bell, Users, Clock, Award, Cpu, Eye, Home as HomeIcon, Building2, ChevronDown, Menu, X, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -89,6 +91,8 @@ export default function Home() {
             <button onClick={() => scrollToSection('about')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">О нас</button>
             <button onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Услуги</button>
             <button onClick={() => scrollToSection('equipment')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Оборудование</button>
+            <button onClick={() => scrollToSection('calculator')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Калькулятор</button>
+            <button onClick={() => scrollToSection('licenses')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Лицензии</button>
             <button onClick={() => scrollToSection('contact')} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Контакты</button>
           </div>
 
@@ -125,6 +129,8 @@ export default function Home() {
                 <button onClick={() => scrollToSection('about')} className="text-left py-2 text-foreground hover:text-accent transition-colors">О нас</button>
                 <button onClick={() => scrollToSection('services')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Услуги</button>
                 <button onClick={() => scrollToSection('equipment')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Оборудование</button>
+                <button onClick={() => scrollToSection('calculator')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Калькулятор</button>
+                <button onClick={() => scrollToSection('licenses')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Лицензии</button>
                 <button onClick={() => scrollToSection('contact')} className="text-left py-2 text-foreground hover:text-accent transition-colors">Контакты</button>
                 <Button 
                   onClick={() => scrollToSection('contact')}
@@ -508,6 +514,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Calculator Section */}
+      <CalculatorSection onRequestCallback={() => scrollToSection('contact')} />
+
+      {/* Licenses Section */}
+      <LicensesSection />
 
       {/* CTA Section */}
       <section className="py-20 relative overflow-hidden">

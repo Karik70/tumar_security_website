@@ -24,3 +24,7 @@
 - [x] Add sitemap.xml for search engines
 - [x] Add robots.txt with AI bot permissions
 - [x] Add llms.txt for AI crawlers (Perplexity, ChatGPT, etc.)
+- [x] Add licenses section with 3 state licenses (проектная деятельность, монтаж/наладка, СМР)
+- [x] Add cost calculator for security services (охранная сигнализация, пожарная, видеонаблюдение, тревожная кнопка)
+- [x] Calculator should show breakdown by windows/doors count
+- [x] Add disclaimer about preliminary pricing and engineer visit requirement
